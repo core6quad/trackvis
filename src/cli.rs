@@ -1,0 +1,40 @@
+use clap::Parser;
+use std::path::PathBuf;
+
+#[derive(Parser)]
+#[command(
+    name = "trackvis",
+    about = "Render an audio file as a 60 FPS FFT spectrum video (H.264 + AAC)"
+)]
+pub struct Cli {
+    /// Input audio file (wav, flac, mp3, ogg...)
+    pub input: PathBuf,
+
+    /// Output video path [default: <input stem>.mp4]
+    #[arg(short, long)]
+    pub output: Option<PathBuf>,
+
+    /// Frame width in pixels
+    #[arg(long, default_value_t = 1920)]
+    pub width: u32,
+
+    /// Frame height in pixels
+    #[arg(long, default_value_t = 1080)]
+    pub height: u32,
+
+    /// Frames per second
+    #[arg(long, default_value_t = 60)]
+    pub fps: u32,
+
+    /// FFT window size in samples (power of two; larger = finer frequency resolution)
+    #[arg(long, default_value_t = 4096)]
+    pub fft_size: usize,
+
+    /// x264 CRF quality (lower = better, 0-51)
+    #[arg(long, default_value_t = 18)]
+    pub crf: u8,
+
+    /// Spectrum line color as #RRGGBB
+    #[arg(long, default_value = "#00FF9C")]
+    pub color: String,
+}

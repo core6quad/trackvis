@@ -1,0 +1,13 @@
+# Build artifacts
+/target
+
+# Generated video output
+*.mp4
+
+# Editor / OS cruft
+*.swp
+.DS_Store
+Thumbs.db
+
+# Demo audio asset (kept locally, not in repo)
+demo-track.wav
