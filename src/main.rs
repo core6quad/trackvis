@@ -89,8 +89,14 @@ fn main() -> Result<()> {
 
     // ---- Pass 2: decode again, analyze, render, pipe to ffmpeg. ----
     let mut analyzer = spectrum::SpectrumAnalyzer::new(args.fft_size);
-    let mut renderer =
-        render::SpectrumRenderer::new(args.width, args.height, color, sample_rate, args.fft_size);
+    let mut renderer = render::SpectrumRenderer::new(
+        args.width,
+        args.height,
+        color,
+        sample_rate,
+        args.fft_size,
+        args.smooth,
+    );
     let mut enc = encode::Encoder::spawn(
         args.width,
         args.height,

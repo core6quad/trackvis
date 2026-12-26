@@ -37,4 +37,9 @@ pub struct Cli {
     /// Spectrum line color as #RRGGBB
     #[arg(long, default_value = "#00FF9C")]
     pub color: String,
+
+    /// Render the spectrum line with Catmull-Rom spline interpolation
+    /// (smooth, any-angle transitions instead of angular steps)
+    #[arg(long)]
+    pub smooth: bool,
 }
