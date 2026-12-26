@@ -96,6 +96,7 @@ fn main() -> Result<()> {
         sample_rate,
         args.fft_size,
         args.smooth,
+        args.fps,
     );
     let mut enc = encode::Encoder::spawn(
         args.width,

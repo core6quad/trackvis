@@ -1,3 +1,11 @@
+/// Convert a per-frame smoothing coefficient tuned at 60 FPS into the
+/// equivalent per-frame coefficient at `fps`, so the trace's real-time
+/// attack/release dynamics are identical at any frame rate:
+/// residual after one second must be (1 - c60)^60 = (1 - c)^fps.
+fn per_frame_coef(c60: f32, fps: u32) -> f32 {
+    1.0 - (1.0 - c60).powf(60.0 / fps.max(1) as f32)
+}
+
 /// Uniform Catmull-Rom spline evaluation through (p0, p1, p2, p3) at t in [0, 1],
 /// interpolating p1 (t=0) to p2 (t=1). C1-continuous, so the curve leaves and
 /// enters each control point along a tangent — transitions at any angle.
@@ -44,6 +52,7 @@ impl SpectrumRenderer {
         sample_rate: u32,
         fft_size: usize,
         smooth: bool,
+        fps: u32,
     ) -> Self {
         let w = width as usize;
         let h = height as usize;
@@ -96,8 +105,8 @@ impl SpectrumRenderer {
             sub_bins,
             floor_db: -75.0,
             top_db: 0.0,
-            attack: 0.5,
-            release: 0.15,
+            attack: per_frame_coef(0.5, fps),
+            release: per_frame_coef(0.15, fps),
             smooth,
         }
     }
